@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Dorée - Crafted by Hand. Remembered in Silence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFFFF',
+            cream: '#F6F4F0',
+            sand: '#E5E0D8',
+            obsidian: '#111111',
+            charcoal: '#2A2725',
+            muted: '#66615B',
+            gold: '#C85A32',
+            sage: '#4F634B',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body class="bg-ivory text-obsidian font-sans antialiased selection:bg-gold/20 selection:text-obsidian">
+
+  <!-- Editorial Dish-Cycling Preloader -->
+  <div id="preloader"
+    class="fixed inset-0 z-[200] bg-gradient-to-br from-cream via-ivory to-sand/40 flex flex-col items-center justify-center gap-6 transition-all duration-700 ease-out overflow-hidden">
+    <p
+      class="font-serif text-[14vw] font-semibold text-sand/40 select-none pointer-events-none absolute tracking-tight">
+      MAISON DORÉE</p>
+    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ivory shadow-2xl z-10">
+      <img id="preloader-dish" src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Loading..."
+        class="w-full h-full object-cover transition-transform duration-300" />
+    </div>
+    <div class="text-center z-10 space-y-2">
+      <p class="font-serif text-3xl font-semibold tracking-tight text-obsidian">Maison Dorée</p>
+      <p class="text-[10px] uppercase tracking-[0.3em] text-gold">Preparing Your Table</p>
+      <div class="w-40 h-0.5 bg-sand rounded-full mx-auto overflow-hidden mt-3">
+        <div class="h-full bg-gold w-full origin-left animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Glassmorphic Desktop Cursor -->
+  <div id="custom-cursor"
+    class="hidden lg:block fixed w-2 h-2 rounded-full bg-obsidian pointer-events-none z-[100] -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 ease-out">
+  </div>
+  <div id="custom-cursor-ring"
+    class="hidden lg:block fixed w-9 h-9 rounded-full bg-gold/10 border border-gold/50 backdrop-blur-[1px] pointer-events-none z-[99] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out">
+  </div>
+
+  <!-- Top Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-sand/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-20 flex items-center justify-between">
+      <a href="index.html" class="nav-link flex items-center group">
+        <div>
+          <span class="logo-shimmer font-serif text-2xl font-semibold tracking-tight block leading-none">Maison
+            Dorée</span>
+          <span class="text-[9px] uppercase tracking-[0.26em] text-gold block mt-0.5">Culinary Atelier</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.18em] font-medium text-charcoal">
+        <a href="index.html" class="nav-link hover:text-gold transition-colors">Home</a>
+        <a href="menu.html" class="nav-link hover:text-gold transition-colors">Menu</a>
+        <a href="about.html" class="nav-link hover:text-gold transition-colors">About</a>
+        <a href="experiences.html" class="nav-link hover:text-gold transition-colors">Experiences</a>
+        <a href="contact.html" class="nav-link active-nav hover:text-gold transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="contact.html"
+          class="nav-link active-nav magnetic-btn hidden sm:inline-flex px-6 py-2.5 rounded-full bg-obsidian text-ivory text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-gold transition-colors">
+          Reserve a Table
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-sand text-obsidian"
+          aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu with Animated Dish -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-sand px-6 py-5 relative overflow-hidden">
+      <div class="space-y-3 text-xs uppercase tracking-[0.18em] font-medium relative z-10">
+        <a href="index.html" class="nav-link block py-1.5 text-obsidian">Home</a>
+        <a href="menu.html" class="nav-link block py-1.5 text-obsidian">Menu</a>
+        <a href="about.html" class="nav-link block py-1.5 text-obsidian">About</a>
+        <a href="experiences.html" class="nav-link block py-1.5 text-obsidian">Experiences</a>
+        <a href="contact.html" class="nav-link active-nav block py-1.5 text-obsidian">Contact</a>
+      </div>
+      <img id="mobile-menu-dish" src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Signature Dish"
+        class="w-32 h-32 rounded-full object-cover border-4 border-cream shadow-xl absolute right-5 top-1/2 -translate-y-1/2 translate-x-16 rotate-90 opacity-0 transition-all duration-500 ease-out pointer-events-none" />
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- ==================== 5. RESERVATIONS & CONTACT (/contact) ==================== -->
+    <section id="page-contact" class="page-section active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 lg:py-16 space-y-8">
+        <!-- Panoramic Venue Banner -->
+        <div class="relative rounded-3xl overflow-hidden border border-sand h-64 sm:h-72 shadow-md group">
+          <img src="assets/images/photo-1517248135467-4c7edcad34c4.jpg" alt="Maison Dorée SoHo"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-white">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.3em] text-white/80">Reservations &amp; Contact</p>
+              <h1 class="font-serif text-4xl sm:text-5xl font-medium mt-1">Join Us in New York</h1>
+            </div>
+            <span class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-md text-xs uppercase tracking-[0.18em]">428
+              Mercer St, SoHo • Valet Evenings</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-4 text-sm">
+            <div class="p-6 rounded-2xl bg-cream/60 border border-sand">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold mb-1">Hours</p>
+              <p class="font-medium text-obsidian">Operating Hours</p>
+              <p class="text-muted font-light mt-1">Tue–Thu: 5:30 PM – 10:30 PM<br />Fri–Sun: 12:00 PM – 11:00 PM
+                (Closed Mon)</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-cream/60 border border-sand">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold mb-1">Direct Line</p>
+              <p class="font-medium text-obsidian">Concierge &amp; Press</p>
+              <p class="text-muted font-light mt-1">+1 (212) 555-0194 • concierge@maisondoree.com</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-cream/60 border border-sand">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold mb-1">Etiquette</p>
+              <p class="font-medium text-obsidian">Dress Code &amp; Policy</p>
+              <p class="text-muted font-light mt-1">Smart casual / editorial attire. We kindly ask for 24-hour notice
+                for cancellations.</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="reservation-form"
+              class="bg-cream/60 border border-sand rounded-3xl p-5 sm:p-10 space-y-5 shadow-sm">
+              <h2 class="font-serif text-3xl font-medium text-obsidian">Reserve a Table</h2>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1.5">Full Name</label>
+                  <input type="text" required placeholder="e.g. Aarav Mehta"
+                    class="w-full px-4 py-3 rounded-xl bg-ivory border border-sand focus:border-gold focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1.5">Email Address</label>
+                  <input type="email" required placeholder="aarav@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-ivory border border-sand focus:border-gold focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1.5">Date</label>
+                  <input type="date" required
+                    class="w-full px-4 py-3 rounded-xl bg-ivory border border-sand focus:border-gold focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Time</label>
+                  <div class="flex flex-wrap gap-2 pill-group" data-name="time">
+                    <button type="button"
+                      class="pill-opt active px-4 py-2.5 rounded-xl border border-sand bg-obsidian text-ivory text-xs font-medium transition-colors">6:30
+                      PM</button>
+                    <button type="button"
+                      class="pill-opt px-4 py-2.5 rounded-xl border border-sand bg-ivory text-obsidian text-xs font-medium hover:border-gold transition-colors">7:30
+                      PM</button>
+                    <button type="button"
+                      class="pill-opt px-4 py-2.5 rounded-xl border border-sand bg-ivory text-obsidian text-xs font-medium hover:border-gold transition-colors">8:30
+                      PM</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Party Size</label>
+                  <div class="flex flex-wrap gap-2 pill-group" data-name="guests">
+                    <button type="button"
+                      class="pill-opt active px-4 py-2.5 rounded-xl border border-sand bg-obsidian text-ivory text-xs font-medium transition-colors">2
+                      Guests</button>
+                    <button type="button"
+                      class="pill-opt px-4 py-2.5 rounded-xl border border-sand bg-ivory text-obsidian text-xs font-medium hover:border-gold transition-colors">4
+                      Guests</button>
+                    <button type="button"
+                      class="pill-opt px-4 py-2.5 rounded-xl border border-sand bg-ivory text-obsidian text-xs font-medium hover:border-gold transition-colors">6+
+                      Guests</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1.5">Notes</label>
+                  <input type="text" placeholder="Dietary / Occasion"
+                    class="w-full px-4 py-3 rounded-xl bg-ivory border border-sand focus:border-gold focus:outline-none text-sm" />
+                </div>
+              </div>
+              <button type="submit"
+                class="magnetic-btn w-full py-3.5 rounded-full bg-obsidian text-ivory text-xs font-medium uppercase tracking-[0.2em] hover:bg-gold transition-colors">
+                Confirm Reservation
+              </button>
+              <p id="reservation-msg" class="hidden text-center text-sm font-medium text-sage pt-1">
+                ✓ Your table request has been received. We look forward to welcoming you.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sand bg-cream/60 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-10 pb-6">
+      <div class="pt-4 pb-8 text-center select-none">
+        <div class="relative inline-block">
+          <img src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt=""
+            class="block absolute -top-3 left-[6%] w-10 h-10 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-xl z-10" />
+          <img src="assets/images/photo-1534422298391-e4f8c172dddb.jpg" alt=""
+            class="block absolute -bottom-2 left-[18%] w-8 h-8 md:w-14 md:h-14 rounded-full object-cover border-4 border-ivory shadow-lg z-10" />
+          <img src="assets/images/photo-1544025162-d76694265947.jpg" alt=""
+            class="block absolute -top-4 left-[48%] w-11 h-11 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-2xl z-10" />
+          <img src="assets/images/photo-1551024601-bec78aea704b.jpg" alt=""
+            class="block absolute -bottom-2 right-[22%] w-9 h-9 md:w-16 md:h-16 rounded-full object-cover border-4 border-ivory shadow-lg z-10" />
+          <img src="assets/images/photo-1473093295043-cdd812d0e601.jpg" alt=""
+            class="block absolute top-1/2 -translate-y-1/2 right-0 md:-right-6 w-10 h-10 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-xl z-10" />
+          <p
+            class="font-serif text-[13vw] sm:text-[10vw] lg:text-[9.5rem] font-semibold leading-none tracking-tight text-obsidian/20">
+            MAISON DOR&Eacute;E.
+          </p>
+        </div>
+      </div>
+      <div
+        class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted pt-6 border-t border-sand/80 text-center sm:text-left">
+        <div class="flex gap-6 uppercase tracking-[0.15em]">
+          <a href="menu.html" class="nav-link hover:text-obsidian">Menu</a>
+          <a href="about.html" class="nav-link hover:text-obsidian">About</a>
+          <a href="experiences.html" class="nav-link hover:text-obsidian">Experiences</a>
+          <a href="contact.html" class="nav-link hover:text-obsidian">Contact</a>
+        </div>
+        <p>&copy; 2026 Maison Dor&eacute;e. Crafted by Hand. Remembered in Silence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

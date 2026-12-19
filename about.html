@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Dorée - Crafted by Hand. Remembered in Silence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFFFF',
+            cream: '#F6F4F0',
+            sand: '#E5E0D8',
+            obsidian: '#111111',
+            charcoal: '#2A2725',
+            muted: '#66615B',
+            gold: '#C85A32',
+            sage: '#4F634B',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body class="bg-ivory text-obsidian font-sans antialiased selection:bg-gold/20 selection:text-obsidian">
+
+  <!-- Editorial Dish-Cycling Preloader -->
+  <div id="preloader"
+    class="fixed inset-0 z-[200] bg-gradient-to-br from-cream via-ivory to-sand/40 flex flex-col items-center justify-center gap-6 transition-all duration-700 ease-out overflow-hidden">
+    <p
+      class="font-serif text-[14vw] font-semibold text-sand/40 select-none pointer-events-none absolute tracking-tight">
+      MAISON DORÉE</p>
+    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ivory shadow-2xl z-10">
+      <img id="preloader-dish" src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Loading..."
+        class="w-full h-full object-cover transition-transform duration-300" />
+    </div>
+    <div class="text-center z-10 space-y-2">
+      <p class="font-serif text-3xl font-semibold tracking-tight text-obsidian">Maison Dorée</p>
+      <p class="text-[10px] uppercase tracking-[0.3em] text-gold">Preparing Your Table</p>
+      <div class="w-40 h-0.5 bg-sand rounded-full mx-auto overflow-hidden mt-3">
+        <div class="h-full bg-gold w-full origin-left animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Glassmorphic Desktop Cursor -->
+  <div id="custom-cursor"
+    class="hidden lg:block fixed w-2 h-2 rounded-full bg-obsidian pointer-events-none z-[100] -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 ease-out">
+  </div>
+  <div id="custom-cursor-ring"
+    class="hidden lg:block fixed w-9 h-9 rounded-full bg-gold/10 border border-gold/50 backdrop-blur-[1px] pointer-events-none z-[99] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out">
+  </div>
+
+  <!-- Top Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-sand/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-20 flex items-center justify-between">
+      <a href="index.html" class="nav-link flex items-center group">
+        <div>
+          <span class="logo-shimmer font-serif text-2xl font-semibold tracking-tight block leading-none">Maison
+            Dorée</span>
+          <span class="text-[9px] uppercase tracking-[0.26em] text-gold block mt-0.5">Culinary Atelier</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.18em] font-medium text-charcoal">
+        <a href="index.html" class="nav-link hover:text-gold transition-colors">Home</a>
+        <a href="menu.html" class="nav-link hover:text-gold transition-colors">Menu</a>
+        <a href="about.html" class="nav-link active-nav hover:text-gold transition-colors">About</a>
+        <a href="experiences.html" class="nav-link hover:text-gold transition-colors">Experiences</a>
+        <a href="contact.html" class="nav-link hover:text-gold transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="contact.html"
+          class="nav-link magnetic-btn hidden sm:inline-flex px-6 py-2.5 rounded-full bg-obsidian text-ivory text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-gold transition-colors">
+          Reserve a Table
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-sand text-obsidian"
+          aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu with Animated Dish -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-sand px-6 py-5 relative overflow-hidden">
+      <div class="space-y-3 text-xs uppercase tracking-[0.18em] font-medium relative z-10">
+        <a href="index.html" class="nav-link block py-1.5 text-obsidian">Home</a>
+        <a href="menu.html" class="nav-link block py-1.5 text-obsidian">Menu</a>
+        <a href="about.html" class="nav-link active-nav block py-1.5 text-obsidian">About</a>
+        <a href="experiences.html" class="nav-link block py-1.5 text-obsidian">Experiences</a>
+        <a href="contact.html" class="nav-link block py-1.5 text-obsidian">Contact</a>
+      </div>
+      <img id="mobile-menu-dish" src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Signature Dish"
+        class="w-32 h-32 rounded-full object-cover border-4 border-cream shadow-xl absolute right-5 top-1/2 -translate-y-1/2 translate-x-16 rotate-90 opacity-0 transition-all duration-500 ease-out pointer-events-none" />
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- ==================== 3. ABOUT (/about) ==================== -->
+    <section id="page-about" class="page-section active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 lg:py-16 space-y-10">
+        <!-- Asymmetrical Magazine Hero with Staggered Photo Collage -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <p class="text-[11px] uppercase tracking-[0.3em] text-gold font-medium">Culinary Philosophy</p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-obsidian leading-[1.08]">Rooted in
+              patience, provenance, and quiet hospitality.</h1>
+            <p class="text-muted leading-relaxed font-light">
+              Maison Dorée began with a simple standard: never rush flavor. Every recipe honors traditional technique
+              while welcoming modern refinement, led by <strong class="text-obsidian font-medium">Chef Julien
+                Moreau</strong> and a dedicated kitchen and service team.
+            </p>
+            <!-- 3-Milestone Heritage Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sand">
+              <div>
+                <p class="font-serif text-2xl font-medium text-obsidian">1998</p>
+                <p class="text-[11px] text-muted uppercase tracking-wider mt-1">Founded</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-medium text-obsidian">400+</p>
+                <p class="text-[11px] text-muted uppercase tracking-wider mt-1">Cellar Labels</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-medium text-obsidian">100%</p>
+                <p class="text-[11px] text-muted uppercase tracking-wider mt-1">Seasonal</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-3xl overflow-hidden border border-sand h-[420px] shadow-lg group">
+              <img src="assets/images/photo-1559339352-11d035aa65de.jpg" alt="Maison Dorée Dining Room"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </div>
+            <div
+              class="hidden sm:block absolute -bottom-6 -left-6 w-48 h-48 rounded-2xl overflow-hidden border-4 border-ivory shadow-xl">
+              <img src="assets/images/photo-1504674900247-0877df9cc836.jpg" alt="Plating Detail"
+                class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium mb-2">Leadership</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-obsidian mb-10">The Team Behind the Table</h2>
+        <div class="grid md:grid-cols-3 gap-7">
+          <article class="rounded-3xl bg-cream/50 border border-sand overflow-hidden group">
+            <div class="h-56 overflow-hidden"><img src="assets/images/photo-1551218808-94e220e084d2.jpg"
+                alt="Julien Moreau"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-obsidian">Julien Moreau</h3>
+              <p class="text-xs uppercase tracking-wider text-gold mt-1">Chef &amp; Founder</p>
+              <p class="text-sm text-muted font-light mt-3">Trained in Lyon and New York, Julien leads the kitchen with
+                a focus on slow reductions and seasonal restraint.</p>
+            </div>
+          </article>
+          <article class="rounded-3xl bg-cream/50 border border-sand overflow-hidden group">
+            <div class="h-56 overflow-hidden"><img src="assets/images/photo-1551024601-bec78aea704b.jpg"
+                alt="Elena Vance"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-obsidian">Elena Vance</h3>
+              <p class="text-xs uppercase tracking-wider text-gold mt-1">Head Pastry Chef</p>
+              <p class="text-sm text-muted font-light mt-3">Crafts daily laminated viennoiserie, heritage grain tarts,
+                and botanical desserts.</p>
+            </div>
+          </article>
+          <article class="rounded-3xl bg-cream/50 border border-sand overflow-hidden group">
+            <div class="h-56 overflow-hidden"><img src="assets/images/photo-1517248135467-4c7edcad34c4.jpg"
+                alt="Marcus Sterling"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-obsidian">Marcus Sterling</h3>
+              <p class="text-xs uppercase tracking-wider text-gold mt-1">Wine &amp; Beverage Director</p>
+              <p class="text-sm text-muted font-light mt-3">Curates our 400-label biodynamic cellar and house-fermented
+                zero-proof pairings.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sand bg-cream/60 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-10 pb-6">
+      <div class="pt-4 pb-8 text-center select-none">
+        <div class="relative inline-block">
+          <img src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt=""
+            class="block absolute -top-3 left-[6%] w-10 h-10 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-xl z-10" />
+          <img src="assets/images/photo-1534422298391-e4f8c172dddb.jpg" alt=""
+            class="block absolute -bottom-2 left-[18%] w-8 h-8 md:w-14 md:h-14 rounded-full object-cover border-4 border-ivory shadow-lg z-10" />
+          <img src="assets/images/photo-1544025162-d76694265947.jpg" alt=""
+            class="block absolute -top-4 left-[48%] w-11 h-11 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-2xl z-10" />
+          <img src="assets/images/photo-1551024601-bec78aea704b.jpg" alt=""
+            class="block absolute -bottom-2 right-[22%] w-9 h-9 md:w-16 md:h-16 rounded-full object-cover border-4 border-ivory shadow-lg z-10" />
+          <img src="assets/images/photo-1473093295043-cdd812d0e601.jpg" alt=""
+            class="block absolute top-1/2 -translate-y-1/2 right-0 md:-right-6 w-10 h-10 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-xl z-10" />
+          <p
+            class="font-serif text-[13vw] sm:text-[10vw] lg:text-[9.5rem] font-semibold leading-none tracking-tight text-obsidian/20">
+            MAISON DOR&Eacute;E.
+          </p>
+        </div>
+      </div>
+      <div
+        class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted pt-6 border-t border-sand/80 text-center sm:text-left">
+        <div class="flex gap-6 uppercase tracking-[0.15em]">
+          <a href="menu.html" class="nav-link hover:text-obsidian">Menu</a>
+          <a href="about.html" class="nav-link hover:text-obsidian">About</a>
+          <a href="experiences.html" class="nav-link hover:text-obsidian">Experiences</a>
+          <a href="contact.html" class="nav-link hover:text-obsidian">Contact</a>
+        </div>
+        <p>&copy; 2026 Maison Dor&eacute;e. Crafted by Hand. Remembered in Silence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

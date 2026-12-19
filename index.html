@@ -1,0 +1,476 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Dorée - Crafted by Hand. Remembered in Silence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFFFF',
+            cream: '#F6F4F0',
+            sand: '#E5E0D8',
+            obsidian: '#111111',
+            charcoal: '#2A2725',
+            muted: '#66615B',
+            gold: '#C85A32',
+            sage: '#4F634B',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-ivory text-obsidian font-sans antialiased selection:bg-gold/20 selection:text-obsidian">
+
+  <!-- Editorial Dish-Cycling Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[200] bg-gradient-to-br from-cream via-ivory to-sand/40 flex flex-col justify-center gap-6 transition-all duration-700 ease-out overflow-hidden">
+    <p class="font-serif text-[14vw] font-semibold text-sand/40 select-none pointer-events-none absolute tracking-tight">MAISON <br> DORÉE</p>
+    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ivory shadow-2xl z-10">
+      <img id="preloader-dish" src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Loading..." class="w-full h-full object-cover transition-transform duration-300" />
+    </div>
+    <div class="text-center z-10 space-y-2">
+      <p class="font-serif text-3xl font-semibold tracking-tight text-obsidian">Maison Dorée</p>
+      <p class="text-[10px] uppercase tracking-[0.3em] text-gold">Preparing Your Table</p>
+      <div class="w-40 h-0.5 bg-sand rounded-full mx-auto overflow-hidden mt-3">
+        <div class="h-full bg-gold w-full origin-left animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Glassmorphic Desktop Cursor -->
+  <div id="custom-cursor" class="hidden lg:block fixed w-2 h-2 rounded-full bg-obsidian pointer-events-none z-[100] -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 ease-out"></div>
+  <div id="custom-cursor-ring" class="hidden lg:block fixed w-9 h-9 rounded-full bg-gold/10 border border-gold/50 backdrop-blur-[1px] pointer-events-none z-[99] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out"></div>
+
+  <!-- Top Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-sand/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-20 flex items-center justify-between">
+      <a href="index.html" class="nav-link active-nav flex items-center group">
+        <div>
+          <span class="logo-shimmer font-serif text-2xl font-semibold tracking-tight block leading-none">Maison Dorée</span>
+          <span class="text-[9px] uppercase tracking-[0.26em] text-gold block mt-0.5">Culinary Atelier</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.18em] font-medium text-charcoal">
+        <a href="index.html" class="nav-link active-nav hover:text-gold transition-colors">Home</a>
+        <a href="menu.html" class="nav-link hover:text-gold transition-colors">Menu</a>
+        <a href="about.html" class="nav-link hover:text-gold transition-colors">About</a>
+        <a href="experiences.html" class="nav-link hover:text-gold transition-colors">Experiences</a>
+        <a href="contact.html" class="nav-link hover:text-gold transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="contact.html" class="nav-link magnetic-btn hidden sm:inline-flex px-6 py-2.5 rounded-full bg-obsidian text-ivory text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-gold transition-colors">
+          Reserve a Table
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-sand text-obsidian" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu with Animated Dish -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-sand px-6 py-5 relative overflow-hidden">
+      <div class="space-y-3 text-xs uppercase tracking-[0.18em] font-medium relative z-10">
+        <a href="index.html" class="nav-link active-nav block py-1.5 text-obsidian">Home</a>
+        <a href="menu.html" class="nav-link block py-1.5 text-obsidian">Menu</a>
+        <a href="about.html" class="nav-link block py-1.5 text-obsidian">About</a>
+        <a href="experiences.html" class="nav-link block py-1.5 text-obsidian">Experiences</a>
+        <a href="contact.html" class="nav-link block py-1.5 text-obsidian">Contact</a>
+      </div>
+      <img id="mobile-menu-dish" src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Signature Dish" class="w-32 h-32 rounded-full object-cover border-4 border-cream shadow-xl absolute right-5 top-1/2 -translate-y-1/2 translate-x-16 rotate-90 opacity-0 transition-all duration-500 ease-out pointer-events-none" />
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- ==================== 1. HOME (/) ==================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Editorial Hero with Subtle Atmospheric Background -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-cream/70 via-ivory to-sand/30">
+        <img src="assets/images/photo-1517248135467-4c7edcad34c4.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-[0.07] pointer-events-none" />
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-7 reveal-up">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-gold font-medium">Seasonal Editorial Hospitality • New York</p>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.06] text-obsidian">
+            Crafted by Hand.<br />
+            <span class="italic font-normal text-gold">Remembered</span> in Silence.
+          </h1>
+          <p class="text-base sm:text-lg text-muted max-w-lg leading-relaxed font-light">
+            Experience Maison Dorée-where time-honored culinary craft meets contemporary editorial hospitality in New York.
+          </p>
+          <div class="flex items-center justify-between gap-4 pt-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="contact.html" class="nav-link magnetic-btn px-7 py-3.5 rounded-full bg-obsidian text-ivory text-xs font-medium uppercase tracking-[0.2em] hover:bg-gold transition-colors">
+                Reserve a Table
+              </a>
+              <a href="menu.html" class="nav-link magnetic-btn px-7 py-3.5 rounded-full border border-obsidian/25 text-obsidian text-xs font-medium uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-colors">
+                Explore the Menu
+              </a>
+            </div>
+            <img src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Signature Dish" class="lg:hidden float-dish w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full object-cover border-4 border-ivory shadow-xl" />
+          </div>
+        </div>
+
+        <!-- Full-Bleed Art-Directed Macro Photography (Tilted Editorial Frame) -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="relative rounded-3xl overflow-hidden border-[10px] border-cream shadow-[0_30px_70px_-20px_rgba(24,22,21,0.18)] rotate-1 hover:rotate-0 transition-transform duration-500 group">
+            <img src="assets/images/photo-1544025162-d76694265947.jpg" alt="Signature Plated Dish" class="w-full h-[460px] sm:h-[520px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+            <div class="absolute bottom-5 left-5 right-5 bg-ivory/95 backdrop-blur-md border border-sand rounded-2xl p-4 flex items-center justify-between shadow-lg">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-medium">Autumn Tasting • Origin: Hudson Valley</p>
+                <p class="font-serif text-lg text-obsidian">Slow-Roasted Duck Breast, Fig & Thyme Jus</p>
+              </div>
+              <span class="font-serif text-lg text-gold">$38</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Sleek Horizontal List Slider -->
+      <div class="bg-cream/80 border-y border-sand/70 overflow-hidden py-6 px-4 -mx-4.5">
+        <div class="marquee-track flex whitespace-nowrap gap-12 font-serif italic text-lg sm:text-xl tracking-wide text-obsidian">
+          <span>Small-Batch Sourcing</span><span class="text-gold">✦</span>
+          <span>Wood-Fired Hearth</span><span class="text-gold">✦</span>
+          <span>Hand-Rolled Pasta</span><span class="text-gold">✦</span>
+          <span>Biodynamic Cellar</span><span class="text-gold">✦</span>
+          <span>Unhurried Hospitality</span><span class="text-gold">✦</span>
+          <span>Small-Batch Sourcing</span><span class="text-gold">✦</span>
+          <span>Wood-Fired Hearth</span><span class="text-gold">✦</span>
+          <span>Hand-Rolled Pasta</span><span class="text-gold">✦</span>
+          <span>Biodynamic Cellar</span><span class="text-gold">✦</span>
+          <span>Unhurried Hospitality</span>
+        </div>
+      </div>
+
+      <!-- Full-Bleed Left Edge-to-Edge Craft Showcase -->
+      <div class="bg-cream border-b border-sand grid lg:grid-cols-12">
+        <div class="lg:col-span-6 h-80 lg:h-full overflow-hidden">
+          <img src="assets/images/photo-1555396273-367ea4eb4db5.jpg" alt="Crafted Kitchen" class="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-700" />
+        </div>
+        <div class="lg:col-span-6 p-5 sm:p-10 lg:p-20 flex flex-col justify-center space-y-6">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">House Craft</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-obsidian leading-[1.1]">A Little Craft.<br />A Lot of Soul.</h2>
+          <p class="text-sm sm:text-base text-muted font-light leading-relaxed max-w-lg">
+            Slow-simmered reductions, house-fermented doughs, and heritage spices-every plate brings quiet personality to the table.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-obsidian">Made from Scratch</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-obsidian">Wood-Fired</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-obsidian">Seasonal</span>
+          </div>
+          <div class="pt-2">
+            <a href="menu.html" class="nav-link magnetic-btn inline-flex px-7 py-3.5 rounded-full bg-obsidian text-ivory text-xs uppercase tracking-[0.2em] hover:bg-gold transition-colors">
+              Discover Our Flavors
+            </a>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Modern Interactive Expanding Bento Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16">
+        <div id="bento-accordion" class="flex flex-col md:flex-row gap-4 h-auto md:h-88">
+          <div class="bento-card md:flex-[2] relative rounded-3xl overflow-hidden h-64 shrink-0 md:shrink md:h-88 transition-all duration-500 ease-out cursor-pointer group">
+            <img src="assets/images/photo-1504674900247-0877df9cc836.jpg" alt="Seasonal Sourcing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] uppercase tracking-[0.2em]">01 • Provenance</span>
+              <h3 class="font-serif text-2xl sm:text-3xl mt-2">Small-Batch Seasonal Sourcing</h3>
+              <p class="bento-desc text-xs text-white/85 mt-1 font-light transition-opacity duration-300">Direct partnerships with regional farms &amp; coastal fisheries.</p>
+            </div>
+          </div>
+
+          <div class="bento-card md:flex-1 relative rounded-3xl overflow-hidden h-64 shrink-0 md:shrink md:h-88 transition-all duration-500 ease-out cursor-pointer group">
+            <img src="assets/images/photo-1551218808-94e220e084d2.jpg" alt="Precision Plating" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] uppercase tracking-[0.2em]">02 • Craft</span>
+              <h3 class="font-serif text-2xl mt-2">Precision Plating</h3>
+              <p class="bento-desc text-xs text-white/85 mt-1 font-light md:opacity-0 transition-opacity duration-300">Every course is composed with quiet restraint and balance.</p>
+            </div>
+          </div>
+
+          <div class="bento-card md:flex-1 relative rounded-3xl overflow-hidden h-64 shrink-0 md:shrink md:h-88 transition-all duration-500 ease-out cursor-pointer group">
+            <img src="assets/images/photo-1517248135467-4c7edcad34c4.jpg" alt="Unhurried Hospitality" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] uppercase tracking-[0.2em]">03 • Atmosphere</span>
+              <h3 class="font-serif text-2xl mt-2">Sunlit Dining Room</h3>
+              <p class="bento-desc text-xs text-white/85 mt-1 font-light md:opacity-0 transition-opacity duration-300">An intimate, unhurried space designed for lasting memory.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Floating Real Food Dish Divider 1 -->
+      <div class="hidden md:flex relative justify-center -my-12 z-20 pointer-events-none">
+        <img src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Artisanal Burger" class="float-dish w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-ivory shadow-xl" />
+      </div>
+
+            <!-- Editorial Tasting Strip (Interactive Slider) -->
+      <div class="border-t border-sand max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16 lg:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">From the Kitchen</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-obsidian mt-1">Autumn Signatures</h2>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-cream border border-sand shadow-xs"><button id="sig-prev" class="w-9 h-9 rounded-full hover:bg-obsidian hover:text-ivory transition-all flex items-center justify-center text-sm">&#8592;</button><button id="sig-next" class="w-9 h-9 rounded-full hover:bg-obsidian hover:text-ivory transition-all flex items-center justify-center text-sm">&#8594;</button></div>
+            <a href="menu.html" class="nav-link text-xs uppercase tracking-[0.2em] text-obsidian underline underline-offset-4 hover:text-gold">View Full Menu &#8594;</a>
+          </div>
+        </div>
+        <div class="overflow-hidden py-8 px-4 -mx-4">
+          <div id="sig-track" class="flex gap-6 transition-transform duration-500 ease-out">
+            <article class="min-w-full md:min-w-[calc(33.333%-17px)] group rounded-2xl bg-cream/50 border border-sand overflow-hidden">
+              <div class="h-56 overflow-hidden"><img src="assets/images/photo-1534422298391-e4f8c172dddb.jpg" alt="Hokkaido Scallop Crudo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6">
+                <div class="flex justify-between items-baseline"><h3 class="font-serif text-xl text-obsidian">Hokkaido Scallop Crudo</h3><span class="font-serif text-gold">$24</span></div>
+                <p class="text-xs text-muted mt-2 font-light">White soy yuzu dressing, pickled green strawberry, sea fennel.</p>
+              </div>
+            </article>
+            <article class="min-w-full md:min-w-[calc(33.333%-17px)] group rounded-2xl bg-cream/50 border border-sand overflow-hidden">
+              <div class="h-56 overflow-hidden"><img src="assets/images/photo-1473093295043-cdd812d0e601.jpg" alt="Wild Mushroom Tagliatelle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6">
+                <div class="flex justify-between items-baseline"><h3 class="font-serif text-xl text-obsidian">Wild Mushroom Tagliatelle</h3><span class="font-serif text-gold">$30</span></div>
+                <p class="text-xs text-muted mt-2 font-light">Hand-rolled egg pasta, roasted chanterelles, 24-month Parmigiano.</p>
+              </div>
+            </article>
+            <article class="min-w-full md:min-w-[calc(33.333%-17px)] group rounded-2xl bg-cream/50 border border-sand overflow-hidden">
+              <div class="h-56 overflow-hidden"><img src="assets/images/photo-1551024601-bec78aea704b.jpg" alt="Yuzu &amp; Burnt Honey Tart" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6">
+                <div class="flex justify-between items-baseline"><h3 class="font-serif text-xl text-obsidian">Yuzu &amp; Burnt Honey Tart</h3><span class="font-serif text-gold">$16</span></div>
+                <p class="text-xs text-muted mt-2 font-light">Crisp buckwheat pastry, silky yuzu curd, torched meringue.</p>
+              </div>
+            </article>
+            <article class="min-w-full md:min-w-[calc(33.333%-17px)] group rounded-2xl bg-cream/50 border border-sand overflow-hidden">
+              <div class="h-56 overflow-hidden"><img src="assets/images/photo-1544025162-d76694265947.jpg" alt="Slow-Roasted Duck Breast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6">
+                <div class="flex justify-between items-baseline"><h3 class="font-serif text-xl text-obsidian">Slow-Roasted Duck Breast</h3><span class="font-serif text-gold">$38</span></div>
+                <p class="text-xs text-muted mt-2 font-light">Hudson Valley duck, black mission fig, thyme jus, charred radicchio.</p>
+              </div>
+            </article>
+            <article class="min-w-full md:min-w-[calc(33.333%-17px)] group rounded-2xl bg-cream/50 border border-sand overflow-hidden">
+              <div class="h-56 overflow-hidden"><img src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="Brioche Wagyu Tartare" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6">
+                <div class="flex justify-between items-baseline"><h3 class="font-serif text-xl text-obsidian">Brioche Wagyu Tartare</h3><span class="font-serif text-gold">$26</span></div>
+                <p class="text-xs text-muted mt-2 font-light">Hand-cut A5 wagyu, smoked bone marrow aioli, toasted brioche.</p>
+              </div>
+            </article>
+            <article class="min-w-full md:min-w-[calc(33.333%-17px)] group rounded-2xl bg-cream/50 border border-sand overflow-hidden">
+              <div class="h-56 overflow-hidden"><img src="assets/images/photo-1606313564200-e75d5e30476c.jpg" alt="Single-Origin Dark Chocolate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6">
+                <div class="flex justify-between items-baseline"><h3 class="font-serif text-xl text-obsidian">Single-Origin Dark Chocolate</h3><span class="font-serif text-gold">$17</span></div>
+                <p class="text-xs text-muted mt-2 font-light">Warm 72% Valrhona ganache, smoked sea salt, vanilla bean cr&egrave;me.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Press & Accolades + Pull Quote with Scroll-Rolling Dishes -->
+      <div id="quote-section" class="relative border-t border-sand/80 bg-cream/40 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16 relative flex items-center justify-center">
+          <img id="quote-dish-left" src="assets/images/photo-1534422298391-e4f8c172dddb.jpg" alt="Dish Left" class="hidden lg:block w-36 h-36 rounded-full object-cover border-4 border-ivory shadow-xl absolute left-8 transition-all duration-1000 ease-out -translate-x-40 -rotate-180 opacity-0" />
+          <div class="max-w-3xl text-center space-y-6 z-10">
+            <p class="font-serif italic text-2xl sm:text-3xl text-obsidian leading-relaxed">
+              “A masterclass in quiet restraint-every plate at Maison Dorée feels effortless, yet deeply considered.”
+            </p>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-gold">Michelin Guide • New York Times • Bon Appétit</p>
+          </div>
+          <img id="quote-dish-right" src="assets/images/photo-1551024601-bec78aea704b.jpg" alt="Dish Right" class="hidden lg:block w-36 h-36 rounded-full object-cover border-4 border-ivory shadow-xl absolute right-8 transition-all duration-1000 ease-out translate-x-40 rotate-180 opacity-0" />
+        </div>
+      </div>
+      </div>
+
+      <!-- Full-Bleed Right Edge-to-Edge Midday Tasting Showcase -->
+      <div class="bg-cream border-b border-sand grid lg:grid-cols-12">
+        <div class="lg:col-span-6 p-5 sm:p-10 lg:p-20 flex flex-col justify-center space-y-6 order-2 lg:order-1">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">Weekday Lunch &amp; Aperitif</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-obsidian leading-[1.1]">Midday Tasting &amp; Artisanal Pairing.</h2>
+          <p class="text-sm sm:text-base text-muted font-light leading-relaxed max-w-lg">
+            Join us Tuesday through Friday between 12:00 PM and 2:30 PM for our two-course seasonal lunch ($34) with a complimentary house botanical infusion.
+          </p>
+          <div class="pt-2 flex items-center justify-between gap-6">
+            <a href="contact.html" class="nav-link magnetic-btn inline-flex whitespace-nowrap px-5 sm:px-7 py-3.5 rounded-full bg-obsidian text-ivory text-xs font-medium uppercase tracking-[0.2em] hover:bg-gold transition-colors">
+              Book Midday Table
+            </a>
+            <img id="midday-dish" src="assets/images/photo-1473093295043-cdd812d0e601.jpg" alt="Midday Dish" class="w-20 h-20 lg:w-28 lg:h-28 shrink-0 rounded-full object-cover border-4 border-ivory shadow-xl transition-all duration-1000 ease-out translate-x-24 rotate-180 opacity-0" />
+          </div>
+        </div>
+        <div class="lg:col-span-6 h-80 lg:h-full overflow-hidden relative order-1 lg:order-2 group">
+          <img src="assets/images/photo-1509440159596-0249088772ff.jpg" alt="Artisanal Lunch" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute top-6 right-6 px-4 py-2 rounded-full bg-ivory/95 backdrop-blur-md border border-sand text-xs font-medium text-obsidian shadow-md">
+            Tue–Fri • $34 Prix Fixe
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Group Deals / Tasting Plans -->
+      <div class="border-t border-sand bg-cream/50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">Gatherings</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-obsidian mt-1">More Friends. Better Tables.</h2>
+            </div>
+            <p class="text-xs text-muted max-w-xs font-light">Curated sharing menus designed for 2, 4, or 6+ guests.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-7">
+            <div class="rounded-2xl bg-ivory border border-sand overflow-hidden group">
+              <div class="h-44 overflow-hidden"><img src="assets/images/photo-1544025162-d76694265947.jpg" alt="Two-Person Plan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6 space-y-2">
+                <p class="text-[10px] uppercase tracking-[0.22em] text-gold">For 2 Guests</p>
+                <h3 class="font-serif text-2xl text-obsidian">The Two-Person Plan</h3>
+                <p class="text-xs text-muted font-light">2 Starters • 2 Signature Mains • 1 Shared Tart</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-sand overflow-hidden group">
+              <div class="h-44 overflow-hidden"><img src="assets/images/photo-1414235077428-338989a2e8c0.jpg" alt="Four-Person Feast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6 space-y-2">
+                <p class="text-[10px] uppercase tracking-[0.22em] text-gold">For 4 Guests</p>
+                <h3 class="font-serif text-2xl text-obsidian">The Four-Person Feast</h3>
+                <p class="text-xs text-muted font-light">4 Starters • 4 Mains • 2 Desserts • Sommelier Bottle</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-sand overflow-hidden group">
+              <div class="h-44 overflow-hidden"><img src="assets/images/photo-1559339352-11d035aa65de.jpg" alt="Six-Person Party" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+              <div class="p-6 space-y-2">
+                <p class="text-[10px] uppercase tracking-[0.22em] text-gold">For 6+ Guests</p>
+                <h3 class="font-serif text-2xl text-obsidian">The Six-Person Party</h3>
+                <p class="text-xs text-muted font-light">Full Chef's Tasting Progression &amp; Private Table</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Guest Testimonials Interactive Slider -->
+      <div class="border-t border-sand/80 bg-cream/30 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">Guest Notes</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-obsidian mt-1">Words from Our Table</h2></div><img src="assets/images/photo-1551024601-bec78aea704b.jpg" alt="Signature Tart" class="hidden md:block float-dish w-20 h-20 rounded-full object-cover border-4 border-ivory shadow-lg" />
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-ivory border border-sand shadow-xs"><button id="testi-prev" class="w-9 h-9 rounded-full hover:bg-obsidian hover:text-ivory transition-all flex items-center justify-center text-sm">&#8592;</button><button id="testi-next" class="w-9 h-9 rounded-full hover:bg-obsidian hover:text-ivory transition-all flex items-center justify-center text-sm">&#8594;</button></div>
+          </div>
+
+          <div class="overflow-hidden py-6 px-4 -mx-4">
+            <div id="testi-track" class="flex gap-6 transition-transform duration-500 ease-out">
+              <div class="min-w-full md:min-w-[calc(33.333%-17px)] p-5 sm:p-8 rounded-3xl bg-ivory border border-sand shadow-[0_12px_35px_-15px_rgba(17,17,17,0.06)] space-y-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-gold text-xs tracking-widest">★★★★★</p>
+                  <span class="font-serif text-3xl text-sand leading-none">“</span>
+                </div>
+                <p class="text-sm text-muted font-light leading-relaxed">“The sunlit dining room, the pacing of each course, and the duck breast with fig jus made this our favorite evening in New York.”</p>
+                <p class="text-xs font-medium text-obsidian pt-2 border-t border-sand/60">Claire &amp; Daniel R. • <span class="text-muted font-normal">Autumn Tasting</span></p>
+              </div>
+
+              <div class="min-w-full md:min-w-[calc(33.333%-17px)] p-5 sm:p-8 rounded-3xl bg-ivory border border-sand shadow-[0_12px_35px_-15px_rgba(17,17,17,0.06)] space-y-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-gold text-xs tracking-widest">★★★★★</p>
+                  <span class="font-serif text-3xl text-sand leading-none">“</span>
+                </div>
+                <p class="text-sm text-muted font-light leading-relaxed">“Hosted a 14-person private dinner in The Conservatory Room. Every dietary note was handled seamlessly.”</p>
+                <p class="text-xs font-medium text-obsidian pt-2 border-t border-sand/60">Rohan Mehta • <span class="text-muted font-normal">Private Dining</span></p>
+              </div>
+
+              <div class="min-w-full md:min-w-[calc(33.333%-17px)] p-5 sm:p-8 rounded-3xl bg-ivory border border-sand shadow-[0_12px_35px_-15px_rgba(17,17,17,0.06)] space-y-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-gold text-xs tracking-widest">★★★★★</p>
+                  <span class="font-serif text-3xl text-sand leading-none">“</span>
+                </div>
+                <p class="text-sm text-muted font-light leading-relaxed">“The yuzu tart and zero-proof botanical pairings are unforgettable. Pure editorial elegance.”</p>
+                <p class="text-xs font-medium text-obsidian pt-2 border-t border-sand/60">Sophia Laurent • <span class="text-muted font-normal">Chef's Table</span></p>
+              </div>
+
+              <div class="min-w-full md:min-w-[calc(33.333%-17px)] p-5 sm:p-8 rounded-3xl bg-ivory border border-sand shadow-[0_12px_35px_-15px_rgba(17,17,17,0.06)] space-y-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-gold text-xs tracking-widest">★★★★★</p>
+                  <span class="font-serif text-3xl text-sand leading-none">“</span>
+                </div>
+                <p class="text-sm text-muted font-light leading-relaxed">“Every detail-from the hand-rolled tagliatelle to the warm hospitality-felt unhurried and deeply memorable.”</p>
+                <p class="text-xs font-medium text-obsidian pt-2 border-t border-sand/60">Marcus &amp; Elena V. • <span class="text-muted font-normal">Midday Lunch</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Visual Journal Strip -->   <div class="border-t border-sand max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="rounded-2xl overflow-hidden border border-sand h-52"><img src="assets/images/photo-1555396273-367ea4eb4db5.jpg" alt="Dining Room" class="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-700" /></div>
+          <div class="rounded-2xl overflow-hidden border border-sand h-52"><img src="assets/images/photo-1414235077428-338989a2e8c0.jpg" alt="Plating" class="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-700" /></div>
+          <div class="rounded-2xl overflow-hidden border border-sand h-52"><img src="assets/images/photo-1517248135467-4c7edcad34c4.jpg" alt="Interior" class="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-700" /></div>
+          <div class="rounded-2xl overflow-hidden border border-sand h-52"><img src="assets/images/photo-1606313564200-e75d5e30476c.jpg" alt="Dessert" class="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-700" /></div>
+        </div>
+      </div>
+      </div>
+
+      <!-- VIP Journal Newsletter with Subtle Background Image -->
+      <div class="relative border-t border-sand/80 overflow-hidden">
+        <img src="assets/images/photo-1517248135467-4c7edcad34c4.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15" />
+        <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-12 py-16 text-center space-y-5">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">The Seasonal Journal</p>
+          <h2 class="font-serif text-3xl font-medium text-obsidian">Receive Menu Releases & Private Tasting Invites</h2>
+          <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓'; this.reset();" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2">
+            <input type="email" required placeholder="Your email address" class="flex-1 px-5 py-3 rounded-full bg-ivory border border-sand focus:border-gold focus:outline-none text-sm" />
+            <button type="submit" class="px-7 py-3 rounded-full bg-obsidian text-ivory text-xs font-medium uppercase tracking-[0.2em] hover:bg-gold transition-colors">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+    <footer class="border-t border-sand bg-cream/60 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-10 pb-6">
+      <div class="pt-4 pb-8 text-center select-none">
+        <div class="relative inline-block">
+          <img src="assets/images/photo-1568901346375-23c9450c58cd.jpg" alt="" class="block absolute -top-3 left-[6%] w-10 h-10 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-xl z-10" />
+          <img src="assets/images/photo-1534422298391-e4f8c172dddb.jpg" alt="" class="block absolute -bottom-2 left-[18%] w-8 h-8 md:w-14 md:h-14 rounded-full object-cover border-4 border-ivory shadow-lg z-10" />
+          <img src="assets/images/photo-1544025162-d76694265947.jpg" alt="" class="block absolute -top-4 left-[48%] w-11 h-11 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-2xl z-10" />
+          <img src="assets/images/photo-1551024601-bec78aea704b.jpg" alt="" class="block absolute -bottom-2 right-[22%] w-9 h-9 md:w-16 md:h-16 rounded-full object-cover border-4 border-ivory shadow-lg z-10" />
+          <img src="assets/images/photo-1473093295043-cdd812d0e601.jpg" alt="" class="block absolute top-1/2 -translate-y-1/2 right-0 md:-right-6 w-10 h-10 md:w-20 md:h-20 rounded-full object-cover border-4 border-ivory shadow-xl z-10" />
+          <p class="font-serif text-[13vw] sm:text-[10vw] lg:text-[9.5rem] font-semibold leading-none tracking-tight text-obsidian/20">
+            MAISON DOR&Eacute;E.
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted pt-6 border-t border-sand/80 text-center sm:text-left">
+        <div class="flex gap-6 uppercase tracking-[0.15em]">
+          <a href="menu.html" class="nav-link hover:text-obsidian">Menu</a>
+          <a href="about.html" class="nav-link hover:text-obsidian">About</a>
+          <a href="experiences.html" class="nav-link hover:text-obsidian">Experiences</a>
+          <a href="contact.html" class="nav-link hover:text-obsidian">Contact</a>
+        </div>
+        <p>&copy; 2026 Maison Dor&eacute;e. Crafted by Hand. Remembered in Silence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
